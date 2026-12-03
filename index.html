@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>红线 REDLINE — 都市心理悬疑多分支视觉小说</title>
+  <meta name="description" content="《红线（REDLINE）》是一款基于 Ren'Py 引擎开发的都市心理悬疑多分支视觉小说，包含 37 场主线、3 大命运分歧、4 重独立结局与横版恐怖互动演出。" />
+  <link rel="icon" type="image/png" href="assets/hero/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 贯穿全页的命运红线滚动导轨 -->
+  <div class="red-thread-rail" aria-hidden="true">
+    <svg viewBox="0 0 24 1000" preserveAspectRatio="none">
+      <path class="thread-bg" d="M12,0 C18,160 6,320 12,500 C18,680 6,840 12,1000" />
+      <path id="red-thread-progress" class="thread-active" d="M12,0 C18,160 6,320 12,500 C18,680 6,840 12,1000" />
+    </svg>
+    <span class="thread-pulse" id="thread-pulse"></span>
+  </div>
+
+  <!-- 电影噪点与暗角叠加层 -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- 顶部极简悬浮导航 -->
+  <header class="site-header" id="site-header">
+    <div class="nav-inner">
+      <a href="#hero" class="brand" aria-label="返回顶部">
+        <span class="brand-thread"></span>
+        <span class="brand-cn">红线</span>
+        <span class="brand-en">REDLINE</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#story">故事引子</a>
+        <a href="#characters">人物档案</a>
+        <a href="#features">核心玩法</a>
+        <a href="#gameplay">实机演示</a>
+        <a href="#gallery">画廊与声景</a>
+        <a href="#staff">主创团队</a>
+        <a href="#specs">作品规格</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="audio-pill" id="nav-audio-pill">
+          <button type="button" class="audio-toggle-btn" id="nav-audio-toggle" aria-label="切换背景音乐">
+            <span class="eq-bars" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </span>
+            <span class="audio-pill-label" id="nav-audio-label">声景：静音</span>
+          </button>
+          <button type="button" class="audio-next-btn" id="nav-audio-next" title="切换下一首配乐" aria-label="切换下一首配乐">⇄</button>
+        </div>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="打开导航菜单">☰</button>
+      </div>
+    </div>
+    <!-- 移动端抽屉导航 -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <a href="#story">故事引子</a>
+      <a href="#characters">人物档案</a>
+      <a href="#features">核心玩法</a>
+      <a href="#gameplay">实机演示</a>
+      <a href="#gallery">画廊与声景</a>
+      <a href="#staff">主创团队</a>
+      <a href="#specs">作品规格</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01 · Hero 沉浸式雨夜首屏 -->
+    <section class="hero" id="hero">
+      <div class="hero-media">
+        <img src="assets/hero/main_menu.jpg" alt="《红线》雨夜主视觉海报" class="hero-poster" />
+        <canvas id="rain-canvas" class="rain-canvas" aria-hidden="true"></canvas>
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-kicker">
+          <span class="mono-tag">REN'PY 8.6.1 // PORTFOLIO SHOWCASE</span>
+          <span class="red-dot"></span>
+          <span>都市心理悬疑 × 怪谈惊悚 AVG</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="title-cn">红　线</span>
+          <span class="title-en">THE RED THREAD</span>
+        </h1>
+
+        <p class="hero-logline">
+          “只有我能看到连接恋人头顶的红线，却从未留住过任何人。<br />
+          直到遇见小美——那根格外粗壮的红线，将我牵进了她们姐妹永远不能分开的秘密。”
+        </p>
+
+        <div class="hero-stats">
+          <div class="stat-chip"><strong>37 场</strong><span>主线剧本</span></div>
+          <div class="stat-chip"><strong>3 大</strong><span>命运分歧</span></div>
+          <div class="stat-chip"><strong>4 重</strong><span>独立结局</span></div>
+          <div class="stat-chip"><strong>翌日</strong><span>横版惊悚演出</span></div>
+        </div>
+
+        <div class="hero-cta">
+          <button type="button" class="btn btn-primary" id="open-guide-btn">
+            <span class="btn-icon">▶</span> 获取与本地运行指南
+          </button>
+          <a href="#story" class="btn btn-ghost">
+            展开悬疑档案 <span class="btn-arrow">↓</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true">
+        <span>SCROLL TO TRACE THE THREAD</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- 02 · Story 故事引子与互动迷你序章 -->
+    <section class="section" id="story">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-num">01 // STORY PREMISE</span>
+          <h2 class="section-title">剪不断的那根线，究竟是良缘还是执念？</h2>
+        </div>
+
+        <div class="story-grid">
+          <div class="story-copy reveal">
+            <p class="lead-p">
+              28 岁的普通上班族<strong>小帅</strong>，天生拥有能看见「红线」的特异功能——谁能成为他的恋人，头顶就会垂下一根连向他的红丝。然而命运像在开玩笑，他能看见红线，却总眼睁睁看着它一次次半途断裂。
+            </p>
+            <p>
+              第九次相亲失败后，他遇见了温柔明媚的<strong>小美</strong>。这一次，连在两人之间的红线前所未有地粗壮结实。小美对物质毫无要求，只提出了一个奇怪的约定：<em>每次约会，都必须带着她相依为命的妹妹「宁宁」</em>。
+            </p>
+            <p>
+              搬进姐妹同居的公寓后，日常逐渐泛起寒意：深夜虚掩的房门、阳台栏杆外晃动的红毛衣、发梢里缠绕的细丝……在一切真相尚未揭晓前，你能握紧手中的选择吗？
+            </p>
+
+            <div class="story-tags">
+              <span># 心理悬疑</span>
+              <span># 都市怪谈</span>
+              <span># 姐妹羁绊</span>
+              <span># 多周目解谜</span>
+            </div>
+          </div>
+
+          <!-- 右侧：网页迷你视觉小说交互剧场 -->
+          <div class="vn-demo reveal" aria-label="序章互动试玩窗口">
+            <div class="vn-topbar">
+              <div class="vn-acts" id="vn-acts">
+                <button type="button" class="vn-act-btn active" data-act="0">01 异能</button>
+                <button type="button" class="vn-act-btn" data-act="1">03 挫败</button>
+                <button type="button" class="vn-act-btn" data-act="2">05 约定</button>
+                <button type="button" class="vn-act-btn" data-act="3">08 深夜</button>
+              </div>
+              <span class="vn-scene-tag" id="vn-scene-tag">第 01 场 · 大学校园</span>
+            </div>
+
+            <div class="vn-stage">
+              <img id="vn-bg" src="assets/bg/university.jpg" alt="当前剧情场景背景" class="vn-bg" />
+              <div class="vn-stage-vignette"></div>
+              <img id="vn-sprite" src="assets/sprites/xs_normal.png" alt="当前角色立绘" class="vn-sprite" />
+
+              <div class="vn-dialogue-box">
+                <div class="vn-nameplate" id="vn-speaker" style="--speaker-color:#5B8FD6;">小帅</div>
+                <p class="vn-text" id="vn-text">我叫小帅。但我一点都不帅，长相普通、家世普通、学历普通、工作……（叹气）也普通。</p>
+                <div class="vn-controls">
+                  <span class="vn-progress" id="vn-progress">1 / 8</span>
+                  <div class="vn-btns">
+                    <button type="button" class="vn-ctrl-btn" id="vn-prev">上一句</button>
+                    <button type="button" class="vn-ctrl-btn primary" id="vn-next">下一句 ▸</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · Characters 登场人物档案 -->
+    <section class="section section-alt" id="characters">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-num">02 // CHARACTER DOSSIER</span>
+          <h2 class="section-title">人物档案 · 各自缠绕的因果</h2>
+          <p class="section-desc">点击切换角色与游戏内高清差分立绘，探索每位人物的无剧透初始设定。</p>
+        </div>
+
+        <div class="char-tabs reveal" id="char-tabs" role="tablist" aria-label="角色切换"></div>
+
+        <div class="char-stage reveal" id="char-stage">
+          <div class="char-visual">
+            <div class="char-halo" id="char-halo"></div>
+            <img id="char-sprite" src="assets/sprites/xs_normal.png" alt="角色立绘" class="char-sprite-img" />
+            <div class="char-expressions" id="char-expressions" aria-label="立绘表情差分切换"></div>
+          </div>
+
+          <div class="char-info">
+            <div class="char-code-row">
+              <span class="mono-tag" id="char-code">FILE // 01</span>
+              <span class="char-role" id="char-role">第一人称主角 · 红线观测者</span>
+            </div>
+            <h3 class="char-name" id="char-name">小帅</h3>
+            <div class="char-tags" id="char-tags"></div>
+            <blockquote class="char-quote" id="char-quote"></blockquote>
+            <p class="char-bio" id="char-bio"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · Features 四大核心玩法与交互体验 -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-num">03 // CORE MECHANICS</span>
+          <h2 class="section-title">四大核心玩法 · 打破传统纯对话框架</h2>
+          <p class="section-desc">融合可视化红线图谱、横版夜路惊悚演出、城市探索地图与 Meta 彩蛋机制。</p>
+        </div>
+
+        <div class="features-layout">
+          <!-- 玩法 1：命运红线分歧预演 + 第 04 场抉择体验 -->
+          <article class="feature-card feature-wide reveal">
+            <div class="feature-header">
+              <div>
+                <span class="mono-tag">SYSTEM 01 // STORY MAP</span>
+                <h3>「红线」可视化剧情图谱与关键抉择</h3>
+              </div>
+              <span class="feature-badge">37 主线 + 9 支线</span>
+            </div>
+            <p class="feature-desc">
+              游戏主菜单内置「剧情流程」导览，记录已读进度并清晰标出三大命运分歧节点。现在即可在下方试玩第 04 场的第一次抉择：
+            </p>
+
+            <div class="flow-timeline" id="flow-timeline"></div>
+
+            <div class="choice-sandbox">
+              <div class="choice-prompt">
+                <span class="mono-tag">LIVE DEMO // CH.04 街头斑马线边</span>
+                <p>红灯迟迟不变绿，对面似乎也没有来车。小帅看着对面的红灯，耐心一点点耗尽……</p>
+              </div>
+              <div class="choice-actions">
+                <button type="button" class="choice-btn danger" id="choice-run-red">
+                  选项 A：耐心被耗尽（闯过红灯）
+                </button>
+                <button type="button" class="choice-btn safe" id="choice-wait-green">
+                  选项 B：等待红灯变绿，走过马路
+                </button>
+              </div>
+              <div class="choice-result" id="choice-result">
+                点击上方任一选项，预览分歧带来的蝴蝶效应。
+              </div>
+            </div>
+          </article>
+
+          <!-- 玩法 2：翌日夜路 手电筒微交互 -->
+          <article class="feature-card reveal">
+            <div class="feature-header">
+              <div>
+                <span class="mono-tag">SYSTEM 02 // YIYI MODE</span>
+                <h3>「夜路」横版恐怖互动</h3>
+              </div>
+              <span class="feature-badge">CH.19 内嵌演出</span>
+            </div>
+            <p class="feature-desc">
+              在长夜归途的演出段落中，游戏切换为横版步行视角，配合心跳、低语、水滴声效营造步步紧逼的窒息感。（移动鼠标或轻触画面照亮夜路）
+            </p>
+            <div class="flashlight-box" id="flashlight-box">
+              <img src="assets/bg/yiyi_road.jpg" alt="翌日夜路氛围场景" class="flashlight-img" />
+              <div class="flashlight-veil" id="flashlight-veil"></div>
+              <div class="flashlight-hint">移动光束窥视夜路细节</div>
+            </div>
+          </article>
+
+          <!-- 玩法 3：成就系统与 Meta 叙事 -->
+          <article class="feature-card reveal">
+            <div class="feature-header">
+              <div>
+                <span class="mono-tag">SYSTEM 03 // ACHIEVEMENTS & META</span>
+                <h3>黑色幽默成就与动态结局海报</h3>
+              </div>
+              <span class="feature-badge">跨周目持久化</span>
+            </div>
+            <p class="feature-desc">
+              每一次冲动或深入探索都会解锁专属弹窗成就；达成不同结局返回标题界面时，主菜单的雨夜海报也将随之改写。
+            </p>
+            <div class="ach-showcase">
+              <div class="ach-item">
+                <img src="assets/ach/ach_speed_bump.jpg" alt="我还以为是减速带呢成就图标" />
+                <div>
+                  <span class="ach-label">成就解锁 · 黑色幽默</span>
+                  <strong>我还以为是减速带呢</strong>
+                  <p>在街头斑马线丧失耐心闯红灯后触发。</p>
+                </div>
+              </div>
+              <div class="ach-item">
+                <img src="assets/ach/ach_yiyi_player.png" alt="翌日玩家成就图标" />
+                <div>
+                  <span class="ach-label">成就解锁 · 胆量试炼</span>
+                  <strong>翌日玩家</strong>
+                  <p>完整穿越第 19 场「翌日・夜路」惊悚互动段。</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 玩法 4：8 大舞台互动世界地图 -->
+          <article class="feature-card feature-wide reveal">
+            <div class="feature-header">
+              <div>
+                <span class="mono-tag">SYSTEM 04 // WORLD MAP</span>
+                <h3>八大都市舞台 · 互动世界地图导览</h3>
+              </div>
+              <span class="feature-badge">点击光点切换舞台</span>
+            </div>
+
+            <div class="worldmap-wrap">
+              <div class="worldmap-canvas" id="worldmap-canvas">
+                <img src="assets/map/worldmap.jpg" alt="红线游戏世界地图" class="worldmap-img" />
+                <div class="worldmap-hotspots" id="worldmap-hotspots"></div>
+              </div>
+              <div class="worldmap-inspector" id="worldmap-inspector">
+                <div class="inspector-thumb">
+                  <img id="inspector-img" src="assets/bg/university.jpg" alt="地点场景预览" />
+                  <span class="inspector-tag" id="inspector-tag">序幕 · 第 01 / 33 场</span>
+                </div>
+                <div class="inspector-body">
+                  <h4 id="inspector-name">大学校园</h4>
+                  <p id="inspector-desc">新生报到熙攘的人群里，小帅第一次在人海之中认出了属于自己的那根红线。</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · Gameplay 实机游玩截屏与录屏展示 -->
+    <section class="section section-alt" id="gameplay">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-num">04 // LIVE GAMEPLAY</span>
+          <h2 class="section-title">实机演示 · 游玩录屏与实机截屏</h2>
+          <p class="section-desc">收录游戏实际运行录制视频与 9 张关键实机画面截图，直观呈现界面框体、立绘站位与剧情张力。</p>
+        </div>
+
+        <div class="gameplay-video-card reveal">
+          <div class="gameplay-video-wrap">
+            <video id="gameplay-video" controls playsinline preload="metadata" poster="assets/gameplay/shot_08.jpg">
+              <source src="assets/gameplay/gameplay_demo.mp4" type="video/mp4" />
+              当前浏览器暂不支持内嵌视频播放，请点击下方按钮下载本地观看。
+            </video>
+          </div>
+          <div class="gameplay-video-meta">
+            <div>
+              <span class="mono-tag">GAMEPLAY CAPTURE // MP4</span>
+              <h3>《红线》实机游玩演示录屏</h3>
+              <p>完整呈现游戏内实时对话框、立绘表情切换、分支抉择提示与 Ren'Py 底部快捷菜单交互节奏。（若部分浏览器暂不支持 H.265/HEVC 硬解，可直接下载原画视频用本地播放器观看）</p>
+            </div>
+            <a href="assets/gameplay/gameplay_demo.mp4" download="红线_实机游玩录屏.mp4" class="btn btn-ghost">
+              下载实机录屏 ↓
+            </a>
+          </div>
+        </div>
+
+        <div class="sub-block reveal">
+          <h3 class="sub-title">实机游玩截屏 <span class="sub-note">（共 9 张实机画面，点击任意截图放大浏览）</span></h3>
+          <div class="shots-grid" id="gameplay-shots-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · Gallery 场景画廊、封印结局墙 & 三轨声景 -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-num">05 // VISUALS & SOUNDTRACK</span>
+          <h2 class="section-title">实机画廊、四重封印结局与原生声景</h2>
+          <p class="section-desc">收录前期实机高清场景（点击可放大赏析）、严格防剧透的封印结局海报，以及游戏三轨原声试听。</p>
+        </div>
+
+        <!-- 高清场景画廊 -->
+        <div class="sub-block reveal">
+          <h3 class="sub-title">实机场景画廊 <span class="sub-note">（精选前期无剧透镜头，点击全屏赏析）</span></h3>
+          <div class="gallery-grid" id="gallery-grid"></div>
+        </div>
+
+        <!-- 四重封印结局墙 -->
+        <div class="sub-block reveal">
+          <h3 class="sub-title">四重结局封印墙 <span class="sub-note">（悬停微显轮廓，完整画作需于游戏内通关解锁）</span></h3>
+          <div class="sealed-grid" id="sealed-grid"></div>
+        </div>
+
+        <!-- 三轨原生 BGM 氛围播放器 -->
+        <div class="sub-block reveal">
+          <h3 class="sub-title">原生声景控制台 <span class="sub-note">（直接取自游戏原档 WAV 音轨）</span></h3>
+          <div class="audio-console" id="audio-console">
+            <div class="track-list" id="track-list"></div>
+            <div class="player-bar">
+              <div class="player-now">
+                <span class="mono-tag" id="player-status">STANDBY</span>
+                <strong id="player-current-title">请选择上方音轨试听</strong>
+              </div>
+              <div class="player-timeline">
+                <span class="time-text" id="player-time-cur">00:00</span>
+                <input type="range" id="player-seek" min="0" max="100" value="0" aria-label="播放进度" />
+                <span class="time-text" id="player-time-dur">00:00</span>
+              </div>
+              <div class="player-vol">
+                <span aria-hidden="true">🔊</span>
+                <input type="range" id="player-volume" min="0" max="1" step="0.05" value="0.7" aria-label="音量调节" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · Staff 主创团队展示 -->
+    <section class="section section-alt" id="staff">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-num">06 // CREATORS & STUDIO</span>
+          <h2 class="section-title">主创团队 · 幕后的七根红线</h2>
+          <p class="section-desc">由七位创作者共同打磨剧本、美术、程序、演出与彩蛋体验。</p>
+        </div>
+
+        <div class="staff-grid reveal" id="staff-grid"></div>
+
+        <p class="easter-egg-hint reveal">
+          * 提示：正如《红线》的游戏主菜单一样，画面<strong>右下角</strong>或许藏着某个只有细心人才能发现的秘密入口……
+        </p>
+      </div>
+    </section>
+
+    <!-- 08 · Specs 作品集技术规格与页尾 -->
+    <section class="section" id="specs">
+      <div class="container">
+        <div class="specs-card reveal">
+          <div class="specs-left">
+            <span class="section-num">07 // PROJECT SPECIFICATIONS</span>
+            <h2 class="section-title">课堂作品集规格与试玩说明</h2>
+            <p class="specs-intro">
+              本项目作为视觉小说课程/作品集展示作品，完整整合 Excel 剧本自动编译流水线（645 句台词）、自定义图层模糊剧情地图、绿幕抠像雨幕视频与打破第四面墙的双层彩蛋结构。
+            </p>
+            <div class="specs-actions">
+              <button type="button" class="btn btn-primary" id="open-guide-btn-2">
+                查看本地运行与操作指南
+              </button>
+              <a href="#hero" class="btn btn-ghost">回到顶部 ↑</a>
+            </div>
+          </div>
+
+          <dl class="specs-table">
+            <div><dt>作品名称</dt><dd>红线（REDLINE）</dd></div>
+            <div><dt>开发引擎</dt><dd>Ren'Py 8.6.1</dd></div>
+            <div><dt>原生分辨率</dt><dd>1920 × 1080（全高清）</dd></div>
+            <div><dt>剧本规模</dt><dd>37 场主线 + 9 场支线 / 4 重结局</dd></div>
+            <div><dt>美术资产</dt><dd>164 张角色立绘 + 47 张场景背景</dd></div>
+            <div><dt>音频资产</dt><dd>3 轨原创氛围 BGM + 13 段恐怖音效</dd></div>
+            <div><dt>运行平台</dt><dd>Windows PC（内置独立 SDK，双击即玩）</dd></div>
+            <div><dt>语言版本</dt><dd>简体中文（思源黑体 UI）</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/hero/favicon.png" alt="红线图标" class="footer-icon" />
+        <span>《红线 REDLINE》课堂作品集宣传展示页 · 仅作教学与作品展示用途</span>
+      </div>
+      <div class="footer-meta">基于游戏原始开发包构建 · 严禁剧透原则</div>
+    </div>
+  </footer>
+
+  <!-- 隐藏彩蛋按钮：致敬原游戏 screens.rpy 右下角文字按钮 -->
+  <button type="button" class="dev-studio-trigger" id="dev-studio-trigger" title="进入隐藏的开发者工作室">
+    开发者工作室
+  </button>
+
+  <!-- 成就解锁 Toast 容器（复刻 achievements.rpy 右下角滑入动画） -->
+  <div class="ach-toast" id="ach-toast" aria-live="polite" hidden>
+    <img id="ach-toast-img" src="assets/ach/ach_speed_bump.jpg" alt="成就配图" />
+    <div class="ach-toast-body">
+      <span class="ach-toast-kicker">成就解锁</span>
+      <strong id="ach-toast-title">我还以为是减速带呢</strong>
+      <span id="ach-toast-desc">被货车撞死</span>
+    </div>
+  </div>
+
+  <!-- 模态 1：高清画廊 Lightbox -->
+  <div class="modal-backdrop" id="lightbox-modal" hidden role="dialog" aria-modal="true" aria-label="场景大图赏析">
+    <div class="lightbox-dialog">
+      <button type="button" class="modal-close" id="lightbox-close" aria-label="关闭大图">✕</button>
+      <button type="button" class="lightbox-nav prev" id="lightbox-prev" aria-label="上一张">‹</button>
+      <figure class="lightbox-figure">
+        <img id="lightbox-img" src="" alt="" />
+        <figcaption>
+          <span class="mono-tag" id="lightbox-scene"></span>
+          <strong id="lightbox-title"></strong>
+        </figcaption>
+      </figure>
+      <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="下一张">›</button>
+    </div>
+  </div>
+
+  <!-- 模态 2：开发者工作室互动彩蛋小剧场 -->
+  <div class="modal-backdrop" id="devstudio-modal" hidden role="dialog" aria-modal="true" aria-label="开发者工作室互动彩蛋">
+    <div class="devstudio-dialog" id="devstudio-dialog">
+      <button type="button" class="modal-close" id="devstudio-close" aria-label="退出工作室">✕</button>
+      <div class="devstudio-stage">
+        <img src="assets/dev/studio_bg.jpg" alt="开发者工作室背景" class="devstudio-bg" />
+        <div class="devstudio-scrim"></div>
+        <img id="devstudio-sprite" src="" alt="" class="devstudio-sprite" hidden />
+        <div class="devstudio-badge">SECRET // 开发者工作室</div>
+
+        <div class="vn-dialogue-box devstudio-box">
+          <div class="vn-nameplate" id="devstudio-speaker">系统旁白</div>
+          <p class="vn-text" id="devstudio-text"></p>
+          <div class="vn-controls">
+            <span class="vn-progress" id="devstudio-progress">1 / 8</span>
+            <div class="vn-btns">
+              <button type="button" class="vn-ctrl-btn" id="devstudio-replay">重头播放</button>
+              <button type="button" class="vn-ctrl-btn primary" id="devstudio-next">继续吐槽 ▸</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 模态 3：本地试玩与运行指南 -->
+  <div class="modal-backdrop" id="guide-modal" hidden role="dialog" aria-modal="true" aria-label="本地运行指南">
+    <div class="guide-dialog">
+      <button type="button" class="modal-close" id="guide-close" aria-label="关闭指南">✕</button>
+      <span class="mono-tag">LOCAL LAUNCH GUIDE // WINDOWS</span>
+      <h3>如何在本地运行《红线》完整版游戏</h3>
+      <ol class="guide-steps">
+        <li>
+          <strong>解压完整开发包</strong>
+          <p>确保 <code>红线-RenPy</code> 文件夹完整解压至不含特殊符号的路径，内含独立的 <code>renpy-sdk</code> 与 <code>redline</code> 游戏目录。</p>
+        </li>
+        <li>
+          <strong>一键启动游戏</strong>
+          <p>进入根目录，直接双击运行 <code>启动游戏.bat</code> 即可进入 1920×1080 全高清主界面。</p>
+        </li>
+        <li>
+          <strong>课堂展示推荐路线</strong>
+          <p>① 点击「开始游戏」体验雨夜氛围与前 5 场红线设定；② 可在主菜单「剧情流程」直接跳转任意已配置场次；③ 尝试第 04 场「闯红灯」彩蛋或点击右下角隐藏「开发者工作室」。</p>
+        </li>
+      </ol>
+      <div class="guide-footer">
+        <button type="button" class="btn btn-primary" id="guide-ok">我已了解</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全局单例音频播放器 -->
+  <audio id="bgm-audio" preload="none"></audio>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
